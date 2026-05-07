@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Fleet | Admin | AutoRent</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: { brand: { red: '#cc1e1e', dark: '#1e293b', blue: '#1e3a8a' } }
+                }
+            }
+        }
+    </script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans h-screen flex overflow-hidden" data-page="admin-cars">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-brand-dark text-white shadow-xl flex flex-col justify-between hidden md:flex z-10">
+        <div>
+            <div class="h-20 flex items-center justify-center border-b border-gray-800 bg-gray-900">
+                <h1 class="text-2xl font-bold flex items-center gap-2">
+                    <i class="ph-fill ph-car-profile text-3xl text-brand-red"></i> AutoRent
+                </h1>
+            </div>
+            <nav class="p-4 space-y-2 mt-4">
+                <a href="dashboard.html" class="flex items-center gap-3 p-3 rounded text-gray-400 hover:text-white hover:bg-gray-800 transition-all font-medium">
+                    <i class="ph ph-squares-four text-xl"></i> Dashboard
+                </a>
+                <a href="admin-cars.html" class="flex items-center gap-3 p-3 rounded text-white bg-brand-red font-medium transition-all">
+                    <i class="ph ph-car text-xl"></i> Manage Fleet
+                </a>
+                <a href="admin-bookings.html" class="flex items-center gap-3 p-3 rounded text-gray-400 hover:text-white hover:bg-gray-800 transition-all font-medium">
+                    <i class="ph ph-calendar-check text-xl"></i> Bookings
+                </a>
+                <a href="index.html" class="flex items-center gap-3 p-3 rounded text-gray-400 hover:text-white hover:bg-gray-800 transition-all font-medium mt-8 border-t border-gray-800 pt-6">
+                    <i class="ph ph-globe text-xl"></i> Public Site
+                </a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-gray-800 bg-gray-900">
+            <div class="flex items-center gap-3">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=cc1e1e&color=fff" alt="User Avatar" class="w-10 h-10 rounded-full shadow-sm">
+                <div>
+                    <p class="text-sm font-semibold">Admin User</p>
+                    <a href="login.html" class="text-xs text-gray-400 hover:text-white">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col relative h-full overflow-y-auto w-full">
+        <!-- Header -->
+        <header class="h-20 bg-white shadow-sm flex items-center justify-between px-8 sticky top-0 z-20">
+            <h2 class="text-2xl font-bold text-gray-800 tracking-tight">Manage Fleet</h2>
+        </header>
+
+        <!-- Content Area -->
+        <div class="p-8 max-w-7xl mx-auto w-full fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Add Car Form -->
+                <div class="lg:col-span-4 bg-white rounded-xl shadow-sm border border-gray-100 p-6 h-fit">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center text-brand-red">
+                            <i class="ph ph-plus-circle text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark">Add Vehicle</h3>
+                    </div>
+                    
+                    <form id="add-car-form" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Brand</label>
+                                <input type="text" id="car-brand" placeholder="e.g. Toyota" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded focus:ring-2 focus:ring-brand-red/50 focus:border-brand-red outline-none text-sm" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Model</label>
+                                <input type="text" id="car-model" placeholder="e.g. Camry" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded focus:ring-2 focus:ring-brand-red/50 focus:border-brand-red outline-none text-sm" required>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Category</label>
+                                <select id="car-type" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded focus:ring-2 focus:ring-brand-red/50 focus:border-brand-red outline-none text-sm" required>
+                                    <option value="Car">Car</option>
+                                    <option value="SUV">SUV</option>
+                                    <option value="Truck">Truck</option>
+                                    <option value="Van">Van</option>
+                                    <option value="Bike">Bike</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Price (Rs.)</label>
+                                <input type="number" id="car-price" placeholder="0" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded focus:ring-2 focus:ring-brand-red/50 focus:border-brand-red outline-none text-sm" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Image URL</label>
+                            <textarea id="car-image" rows="2" placeholder="Image URL..." class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded focus:ring-2 focus:ring-brand-red/50 focus:border-brand-red outline-none text-sm resize-none" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-brand-red text-white font-bold py-2.5 rounded hover:bg-red-700 transition-colors flex items-center justify-center gap-2">
+                            <i class="ph ph-plus"></i> Add to Fleet
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Cars List Table -->
+                <div class="lg:col-span-8 bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex flex-col">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-brand-blue">
+                            <i class="ph ph-car-profile text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark">Current Fleet</h3>
+                    </div>
+                    
+                    <div class="overflow-hidden flex-1 border border-gray-100 rounded-lg">
+                        <div class="overflow-y-auto max-h-[500px]">
+                            <table class="w-full text-left text-sm text-gray-600 whitespace-nowrap">
+                                <thead class="bg-gray-50 sticky top-0 z-10 border-b border-gray-100">
+                                    <tr>
+                                        <th class="p-3 font-semibold text-gray-700">Vehicle</th>
+                                        <th class="p-3 font-semibold text-gray-700">Category</th>
+                                        <th class="p-3 font-semibold text-gray-700">Price/Day</th>
+                                        <th class="p-3 font-semibold text-gray-700">Status</th>
+                                        <th class="p-3 font-semibold text-gray-700 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-cars-list" class="divide-y divide-gray-50">
+                                    <tr><td colspan="5" class="p-8 text-center text-gray-400">Loading fleet...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/Database.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

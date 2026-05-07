@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Locations | AutoRent</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#cc1e1e',
+                            dark: '#1e293b',
+                            blue: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col" data-page="locations">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2">
+                <i class="ph-fill ph-car-profile text-3xl text-brand-red"></i>
+                <h1 class="text-2xl font-bold text-brand-dark tracking-tight">AutoRent</h1>
+            </a>
+            <nav class="hidden md:flex gap-8">
+                <a href="index.html" class="text-gray-500 font-medium hover:text-brand-red transition-colors">Home</a>
+                <a href="fleet.html" class="text-gray-500 font-medium hover:text-brand-red transition-colors">Our Fleet</a>
+                <a href="locations.html" class="text-brand-red font-semibold transition-colors">Locations</a>
+                <a href="contact.html" class="text-gray-500 font-medium hover:text-brand-red transition-colors">Contact</a>
+            </nav>
+            <div id="auth-links" class="flex items-center gap-4">
+                <a href="login.html" class="text-brand-dark font-medium hover:text-brand-red transition-colors">Sign In</a>
+                <a href="register.html" class="bg-brand-dark text-white px-5 py-2.5 rounded hover:bg-gray-800 transition-colors font-medium">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="bg-brand-dark py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white fade-in">
+            <h1 class="text-4xl font-bold mb-4">Our Locations</h1>
+            <p class="text-gray-400">Find an AutoRent branch near you</p>
+        </div>
+    </div>
+
+    <!-- Locations Content -->
+    <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full fade-in" style="animation-delay: 0.1s;">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Location 1 -->
+            <div class="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm hover:shadow-lg transition-all">
+                <div class="h-48 bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover" alt="City Branch">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-brand-dark mb-2">Colombo City Branch</h3>
+                    <p class="text-gray-500 text-sm mb-4">123 Galle Road, Colombo 03</p>
+                    <div class="space-y-2 text-sm text-gray-600 mb-6">
+                        <p><i class="ph ph-clock text-brand-red mr-2"></i>Mon-Sun: 8:00 AM - 8:00 PM</p>
+                        <p><i class="ph ph-phone text-brand-red mr-2"></i>+94 11 234 5678</p>
+                    </div>
+                    <a href="fleet.html" class="block text-center w-full bg-brand-red text-white py-2.5 rounded font-bold hover:bg-red-700 transition-colors">Book from here</a>
+                </div>
+            </div>
+
+            <!-- Location 2 -->
+            <div class="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm hover:shadow-lg transition-all">
+                <div class="h-48 bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover" alt="Airport Branch">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-brand-dark mb-2">BIA Airport Branch</h3>
+                    <p class="text-gray-500 text-sm mb-4">Arrivals Terminal, Katunayake</p>
+                    <div class="space-y-2 text-sm text-gray-600 mb-6">
+                        <p><i class="ph ph-clock text-brand-red mr-2"></i>Mon-Sun: 24 Hours</p>
+                        <p><i class="ph ph-phone text-brand-red mr-2"></i>+94 11 222 3333</p>
+                    </div>
+                    <a href="fleet.html" class="block text-center w-full bg-brand-red text-white py-2.5 rounded font-bold hover:bg-red-700 transition-colors">Book from here</a>
+                </div>
+            </div>
+
+            <!-- Location 3 -->
+            <div class="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm hover:shadow-lg transition-all">
+                <div class="h-48 bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1518972559570-7cc1309f3229?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover" alt="Kandy Branch">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-brand-dark mb-2">Kandy Central</h3>
+                    <p class="text-gray-500 text-sm mb-4">45 Dalada Vidiya, Kandy</p>
+                    <div class="space-y-2 text-sm text-gray-600 mb-6">
+                        <p><i class="ph ph-clock text-brand-red mr-2"></i>Mon-Sat: 9:00 AM - 6:00 PM</p>
+                        <p><i class="ph ph-phone text-brand-red mr-2"></i>+94 81 223 4455</p>
+                    </div>
+                    <a href="fleet.html" class="block text-center w-full bg-brand-red text-white py-2.5 rounded font-bold hover:bg-red-700 transition-colors">Book from here</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-gray-300 py-12 border-t border-gray-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <i class="ph-fill ph-car-profile text-4xl text-brand-red mb-4"></i>
+            <p class="font-medium text-lg text-white mb-2">AutoRent Service Platform</p>
+            <p class="text-gray-500 text-sm">Providing quality vehicles for your journey.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/models/User.js"></script>
+    <script src="js/models/Vehicle.js"></script>
+    <script src="js/models/Booking.js"></script>
+    <script src="js/models/Payment.js"></script>
+    <script src="js/models/RentalHistory.js"></script>
+    <script src="js/models/Feedback.js"></script>
+    <script src="js/Database.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
